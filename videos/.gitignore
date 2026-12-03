@@ -1,2 +1,8 @@
 node_modules/
 .hyperframes/
+montage/src/
+montage/ref/
+montage/assets/claude/all/
+montage/assets/media/aroll.mp4
+montage/assets/media/voix.m4a
+montage-claude-campagnes.mp4

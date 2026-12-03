@@ -1,0 +1,70 @@
+<template>
+  <style>
+
+    #root { position:absolute; inset:0; overflow:hidden; font-family:Inter, sans-serif; color:#fff; }
+    #root .stage { position:absolute; inset:0; }
+    #root .world { position:absolute; inset:0;
+      background:
+        radial-gradient(90% 55% at 50% 108%, #4f6dff 0%, rgba(79,109,255,0) 60%),
+        radial-gradient(70% 40% at 15% 20%, rgba(98,126,255,.35) 0%, rgba(98,126,255,0) 70%),
+        linear-gradient(180deg, #070c36 0%, #0d1a7a 38%, #1b34c8 72%, #2a49e6 100%); }
+    #root .streak { position:absolute; left:-300px; top:1240px; width:1700px; height:220px; border-radius:50%;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(170,185,255,.55) 0%, rgba(120,140,255,.18) 45%, rgba(120,140,255,0) 72%);
+      filter: blur(18px); }
+    #root .sphere { position:absolute; border-radius:50%;
+      background: radial-gradient(circle at 34% 28%, #8ea4ff 0%, #4565ff 28%, #2140e0 55%, #12259a 80%, #0b1766 100%);
+      box-shadow: 0 0 120px rgba(80,110,255,.45); }
+    #root .glass { position:absolute; border-radius:34px;
+      background: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+      border: 2px solid rgba(255,255,255,.34);
+      box-shadow: 0 30px 80px rgba(3,8,50,.55), inset 0 1px 0 rgba(255,255,255,.45);
+      backdrop-filter: blur(22px); }
+    #root .frame { position:absolute; left:120px; width:768px; top:610px; height:432px; border-radius:34px; overflow:hidden;
+      border: 2px solid rgba(214,224,255,.75);
+      box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 40px 90px rgba(3,8,50,.65), 0 0 70px rgba(110,140,255,.55); background:#0b1250; }
+    #root .frame video, #root .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    #root .chip { position:absolute; display:flex; align-items:center; gap:16px; height:84px; padding:0 30px 0 18px;
+      border-radius:999px; font-size:34px; font-weight:700; letter-spacing:-.2px; white-space:nowrap;
+      background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+      border: 2px solid rgba(255,255,255,.38); box-shadow: 0 18px 40px rgba(3,8,50,.45), inset 0 1px 0 rgba(255,255,255,.5);
+      backdrop-filter: blur(18px); }
+    #root .chip .ic { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:#fff; flex:none; overflow:hidden; }
+    #root .chip .ic img { width:36px; height:36px; display:block; }
+    #root .ok { color:#7CF29A; } #root .no { color:#FF7A7A; }
+
+    #root .tile { width:300px; height:300px; display:flex; align-items:center; justify-content:center; }
+    #mfb-line { position:absolute; left:430px; top:848px; width:220px; height:4px; border-radius:4px; background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.7),rgba(255,255,255,.2)); transform-origin:left center; }
+    #root .dot { position:absolute; left:430px; top:840px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 0 16px #9fb4ff; opacity:0; }
+  </style>
+  <div id="root" data-composition-id="mfb" data-width="1080" data-height="1920">
+    <div id="mfb-stage" class="stage"><div class="world"></div><div id="mfb-streak" class="streak"></div><div id="mfb-sphere" class="sphere" style="left:260px;top:600px;width:560px;height:560px"></div>
+      <div id="mfb-a" class="glass tile" style="left:130px;top:700px"><img src="assets/brand/claude-color.svg" alt="Claude" style="width:150px;height:150px"/></div>
+      <div id="mfb-line"></div><div class="dot" id="mfb-d0"></div><div class="dot" id="mfb-d1"></div><div class="dot" id="mfb-d2"></div><div class="dot" id="mfb-d3"></div><div class="dot" id="mfb-d4"></div>
+      <div id="mfb-b" class="glass tile" style="left:650px;top:700px"><img src="assets/brand/Facebook_Logo_2023.png" alt="Facebook" style="width:170px;height:170px"/></div>
+      <div id="mfb-c1" class="chip" style="left:170px;top:1110px"><span class="ic"><img src="assets/brand/meta-color.svg" alt=""/></span>Connexion à ton compte</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#mfb-stage',{clipPath:'circle(0% at 50% 52%)'},{clipPath:'circle(140% at 50% 52%)',duration:.5,ease:'power3.inOut'},0);
+    tl.fromTo('#mfb-streak',{x:-260},{x:260,duration:3.72,ease:'none'},0);
+    tl.fromTo('#mfb-a',{opacity:0,x:-80,scale:.9},{opacity:1,x:0,scale:1,duration:.55,ease:'expo.out'},.1);
+    tl.fromTo('#mfb-line',{scaleX:0},{scaleX:1,duration:.5,ease:'power2.inOut'},.5);
+    tl.fromTo('#mfb-b',{opacity:0,x:80,scale:.9},{opacity:1,x:0,scale:1,duration:.55,ease:'expo.out'},1.44);
+    tl.fromTo('#mfb-b',{boxShadow:'0 30px 80px rgba(3,8,50,.55)'},{boxShadow:'0 0 80px rgba(24,119,242,.95)',duration:.35,ease:'power2.out'},2.78);
+    tl.fromTo('#mfb-c1',{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'expo.out'},2.02);
+    tl.fromTo('#mfb-d0',{x:0,opacity:0},{x:200,opacity:1,duration:.55,ease:'power1.inOut'},0.90);
+    tl.to('#mfb-d0',{opacity:0,duration:.12},1.52);
+    tl.fromTo('#mfb-d1',{x:0,opacity:0},{x:200,opacity:1,duration:.55,ease:'power1.inOut'},1.35);
+    tl.to('#mfb-d1',{opacity:0,duration:.12},1.97);
+    tl.fromTo('#mfb-d2',{x:0,opacity:0},{x:200,opacity:1,duration:.55,ease:'power1.inOut'},1.80);
+    tl.to('#mfb-d2',{opacity:0,duration:.12},2.42);
+    tl.fromTo('#mfb-d3',{x:0,opacity:0},{x:200,opacity:1,duration:.55,ease:'power1.inOut'},2.25);
+    tl.to('#mfb-d3',{opacity:0,duration:.12},2.87);
+    tl.fromTo('#mfb-d4',{x:0,opacity:0},{x:200,opacity:1,duration:.55,ease:'power1.inOut'},2.70);
+    tl.to('#mfb-d4',{opacity:0,duration:.12},3.32);
+    tl.to('#mfb-stage',{opacity:0,scale:.96,filter:'blur(10px)',duration:.22,ease:'power3.in'},3.48);
+
+    window.__timelines["mfb"] = tl;
+  </script>
+</template>

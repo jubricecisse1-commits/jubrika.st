@@ -1,0 +1,65 @@
+<template>
+  <style>
+
+    #root { position:absolute; inset:0; overflow:hidden; font-family:Inter, sans-serif; color:#fff; }
+    #root .stage { position:absolute; inset:0; }
+    #root .world { position:absolute; inset:0;
+      background:
+        radial-gradient(90% 55% at 50% 108%, #4f6dff 0%, rgba(79,109,255,0) 60%),
+        radial-gradient(70% 40% at 15% 20%, rgba(98,126,255,.35) 0%, rgba(98,126,255,0) 70%),
+        linear-gradient(180deg, #070c36 0%, #0d1a7a 38%, #1b34c8 72%, #2a49e6 100%); }
+    #root .streak { position:absolute; left:-300px; top:1240px; width:1700px; height:220px; border-radius:50%;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(170,185,255,.55) 0%, rgba(120,140,255,.18) 45%, rgba(120,140,255,0) 72%);
+      filter: blur(18px); }
+    #root .sphere { position:absolute; border-radius:50%;
+      background: radial-gradient(circle at 34% 28%, #8ea4ff 0%, #4565ff 28%, #2140e0 55%, #12259a 80%, #0b1766 100%);
+      box-shadow: 0 0 120px rgba(80,110,255,.45); }
+    #root .glass { position:absolute; border-radius:34px;
+      background: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+      border: 2px solid rgba(255,255,255,.34);
+      box-shadow: 0 30px 80px rgba(3,8,50,.55), inset 0 1px 0 rgba(255,255,255,.45);
+      backdrop-filter: blur(22px); }
+    #root .frame { position:absolute; left:120px; width:768px; top:610px; height:432px; border-radius:34px; overflow:hidden;
+      border: 2px solid rgba(214,224,255,.75);
+      box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 40px 90px rgba(3,8,50,.65), 0 0 70px rgba(110,140,255,.55); background:#0b1250; }
+    #root .frame video, #root .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    #root .chip { position:absolute; display:flex; align-items:center; gap:16px; height:84px; padding:0 30px 0 18px;
+      border-radius:999px; font-size:34px; font-weight:700; letter-spacing:-.2px; white-space:nowrap;
+      background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+      border: 2px solid rgba(255,255,255,.38); box-shadow: 0 18px 40px rgba(3,8,50,.45), inset 0 1px 0 rgba(255,255,255,.5);
+      backdrop-filter: blur(18px); }
+    #root .chip .ic { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:#fff; flex:none; overflow:hidden; }
+    #root .chip .ic img { width:36px; height:36px; display:block; }
+    #root .ok { color:#7CF29A; } #root .no { color:#FF7A7A; }
+
+    #mapp-icon { position:absolute; left:225px; top:700px; width:180px; height:180px; border-radius:42px; box-shadow:0 18px 40px rgba(0,0,0,.35); }
+    #mapp-chrome { position:absolute; left:635px; top:710px; width:140px; height:140px; opacity:.95; }
+    #root .lbl { position:absolute; text-align:center; font-size:34px; line-height:1.15; font-weight:500; }
+    #root .lbl b { font-weight:800; }
+    #mapp-x { position:absolute; left:560px; top:832px; width:290px; height:8px; border-radius:8px; background:#FF7A7A; transform-origin:left center; rotate:-28deg; box-shadow:0 0 18px rgba(255,122,122,.8); }
+  </style>
+  <div id="root" data-composition-id="mapp" data-width="1080" data-height="1920">
+    <div id="mapp-stage" class="stage"><div class="world"></div><div id="mapp-streak" class="streak"></div><div id="mapp-sphere" class="sphere" style="left:230px;top:700px;width:620px;height:620px"></div>
+      <div id="mapp-t1" class="glass" style="left:150px;top:640px;width:330px;height:400px"></div>
+      <img id="mapp-icon" src="assets/claude/app-icon.png" alt="Claude app"/>
+      <div id="mapp-l1" class="lbl" style="left:150px;top:930px;width:330px">Application<br/><b>Claude</b> <span class="ok">✓</span></div>
+      <div id="mapp-t2" class="glass" style="left:540px;top:640px;width:330px;height:400px"></div>
+      <img id="mapp-chrome" src="assets/brand/chrome-white.svg" alt="Navigateur"/>
+      <div id="mapp-l2" class="lbl" style="left:540px;top:930px;width:330px">Navigateur<br/><b>web</b> <span class="no">✕</span></div>
+      <div id="mapp-x"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#mapp-stage',{x:1080,filter:'blur(14px)'},{x:0,filter:'blur(0px)',duration:.34,ease:'expo.out'},0);
+    tl.fromTo('#mapp-streak',{x:-260},{x:260,duration:5.26,ease:'none'},0);
+    tl.fromTo(['#mapp-t1','#mapp-icon','#mapp-l1'],{opacity:0,y:50},{opacity:1,y:0,duration:.5,ease:'expo.out',stagger:.06},.15);
+    tl.fromTo(['#mapp-t2','#mapp-chrome','#mapp-l2'],{opacity:0,y:50},{opacity:1,y:0,duration:.5,ease:'expo.out',stagger:.06},2.54);
+    tl.fromTo('#mapp-x',{scaleX:0},{scaleX:1,duration:.22,ease:'power3.out'},3.09);
+    tl.to(['#mapp-t2','#mapp-chrome','#mapp-l2'],{opacity:.38,duration:.3,ease:'power2.out'},3.24);
+    tl.fromTo('#mapp-t1',{boxShadow:'0 30px 80px rgba(3,8,50,.55), 0 0 0 rgba(255,160,120,0)'},{boxShadow:'0 30px 80px rgba(3,8,50,.55), 0 0 70px rgba(255,160,120,.75)',duration:.4,ease:'power2.out'},4.40);
+    tl.to('#mapp-stage',{opacity:0,scale:.96,filter:'blur(10px)',duration:.22,ease:'power3.in'},5.02);
+
+    window.__timelines["mapp"] = tl;
+  </script>
+</template>

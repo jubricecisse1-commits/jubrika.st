@@ -1,0 +1,69 @@
+<template>
+  <style>
+
+    #root { position:absolute; inset:0; overflow:hidden; font-family:Inter, sans-serif; color:#fff; }
+    #root .stage { position:absolute; inset:0; }
+    #root .world { position:absolute; inset:0;
+      background:
+        radial-gradient(90% 55% at 50% 108%, #4f6dff 0%, rgba(79,109,255,0) 60%),
+        radial-gradient(70% 40% at 15% 20%, rgba(98,126,255,.35) 0%, rgba(98,126,255,0) 70%),
+        linear-gradient(180deg, #070c36 0%, #0d1a7a 38%, #1b34c8 72%, #2a49e6 100%); }
+    #root .streak { position:absolute; left:-300px; top:1240px; width:1700px; height:220px; border-radius:50%;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(170,185,255,.55) 0%, rgba(120,140,255,.18) 45%, rgba(120,140,255,0) 72%);
+      filter: blur(18px); }
+    #root .sphere { position:absolute; border-radius:50%;
+      background: radial-gradient(circle at 34% 28%, #8ea4ff 0%, #4565ff 28%, #2140e0 55%, #12259a 80%, #0b1766 100%);
+      box-shadow: 0 0 120px rgba(80,110,255,.45); }
+    #root .glass { position:absolute; border-radius:34px;
+      background: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+      border: 2px solid rgba(255,255,255,.34);
+      box-shadow: 0 30px 80px rgba(3,8,50,.55), inset 0 1px 0 rgba(255,255,255,.45);
+      backdrop-filter: blur(22px); }
+    #root .frame { position:absolute; left:120px; width:768px; top:610px; height:432px; border-radius:34px; overflow:hidden;
+      border: 2px solid rgba(214,224,255,.75);
+      box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 40px 90px rgba(3,8,50,.65), 0 0 70px rgba(110,140,255,.55); background:#0b1250; }
+    #root .frame video, #root .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    #root .chip { position:absolute; display:flex; align-items:center; gap:16px; height:84px; padding:0 30px 0 18px;
+      border-radius:999px; font-size:34px; font-weight:700; letter-spacing:-.2px; white-space:nowrap;
+      background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+      border: 2px solid rgba(255,255,255,.38); box-shadow: 0 18px 40px rgba(3,8,50,.45), inset 0 1px 0 rgba(255,255,255,.5);
+      backdrop-filter: blur(18px); }
+    #root .chip .ic { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:#fff; flex:none; overflow:hidden; }
+    #root .chip .ic img { width:36px; height:36px; display:block; }
+    #root .ok { color:#7CF29A; } #root .no { color:#FF7A7A; }
+
+    #mend-star { position:absolute; left:445px; top:420px; width:190px; height:190px; }
+    #mend-word { position:absolute; left:300px; top:640px; width:480px; height:119px; }
+    #mend-tag { position:absolute; left:120px; width:840px; top:820px; text-align:center; font-size:50px; font-weight:600; letter-spacing:-.5px; }
+    #root .pill { display:inline-block; padding:2px 22px 6px; border-radius:999px; border:3px solid rgba(210,222,255,.95); background:rgba(90,120,255,.28);
+      box-shadow:0 0 26px rgba(130,160,255,.75), inset 0 0 14px rgba(170,190,255,.5); }
+    #mend-btn { position:absolute; left:255px; top:1010px; width:570px; height:118px; border-radius:999px; background:#fe2c55; color:#fff;
+      display:flex; align-items:center; justify-content:center; gap:20px; font-size:46px; font-weight:800; box-shadow:0 22px 50px rgba(254,44,85,.45); overflow:hidden; }
+    #mend-btn img { width:50px; height:50px; filter: invert(1); }
+    #mend-btxt2 { position:absolute; left:0; right:0; text-align:center; opacity:0; }
+  </style>
+  <div id="root" data-composition-id="mend" data-width="1080" data-height="1920">
+    <div id="mend-stage" class="stage"><div class="world"></div><div id="mend-streak" class="streak"></div><div id="mend-sphere" class="sphere" style="left:190px;top:760px;width:700px;height:700px"></div>
+      <img id="mend-star" src="assets/brand/claude-color.svg" alt="Claude"/>
+      <img id="mend-word" src="assets/brand/claude-text-white.svg" alt="Claude"/>
+      <div id="mend-tag">Tes campagnes, <span class="pill">pilotées par l'IA.</span></div>
+      <div id="mend-btn"><img src="assets/brand/si-tiktok.svg" alt=""/><span id="mend-btxt">Abonne-toi</span><span id="mend-btxt2">Abonné ✓</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#mend-stage',{clipPath:'circle(0% at 50% 52%)'},{clipPath:'circle(140% at 50% 52%)',duration:.5,ease:'power3.inOut'},0);
+    tl.fromTo('#mend-streak',{x:-260},{x:260,duration:4.45,ease:'none'},0);
+    tl.fromTo('#mend-star',{scale:.2,rotation:-140,opacity:0},{scale:1,rotation:0,opacity:1,duration:.75,ease:'expo.out'},.1);
+    tl.fromTo('#mend-word',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.55,ease:'power3.out'},.35);
+    tl.fromTo('#mend-tag',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.25,ease:'power2.out'},.7);
+    tl.fromTo('#mend-btn',{opacity:0,y:60,scale:.9},{opacity:1,y:0,scale:1,duration:.55,ease:'back.out(1.5)'},1.0);
+    tl.to('#mend-btn',{scale:.93,duration:.09,ease:'power2.in'},2.05);
+    tl.to('#mend-btn',{scale:1,backgroundColor:'#2b2b33',duration:.3,ease:'back.out(2)'},2.14);
+    tl.to('#mend-btxt',{opacity:0,duration:.1},2.14);
+    tl.to('#mend-btn img',{opacity:0,duration:.1},2.14);
+    tl.to('#mend-btxt2',{opacity:1,duration:.15},2.18);
+
+    window.__timelines["mend"] = tl;
+  </script>
+</template>

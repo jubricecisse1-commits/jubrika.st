@@ -1,0 +1,64 @@
+<template>
+  <style>
+
+    #root { position:absolute; inset:0; overflow:hidden; font-family:Inter, sans-serif; color:#fff; }
+    #root .stage { position:absolute; inset:0; }
+    #root .world { position:absolute; inset:0;
+      background:
+        radial-gradient(90% 55% at 50% 108%, #4f6dff 0%, rgba(79,109,255,0) 60%),
+        radial-gradient(70% 40% at 15% 20%, rgba(98,126,255,.35) 0%, rgba(98,126,255,0) 70%),
+        linear-gradient(180deg, #070c36 0%, #0d1a7a 38%, #1b34c8 72%, #2a49e6 100%); }
+    #root .streak { position:absolute; left:-300px; top:1240px; width:1700px; height:220px; border-radius:50%;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(170,185,255,.55) 0%, rgba(120,140,255,.18) 45%, rgba(120,140,255,0) 72%);
+      filter: blur(18px); }
+    #root .sphere { position:absolute; border-radius:50%;
+      background: radial-gradient(circle at 34% 28%, #8ea4ff 0%, #4565ff 28%, #2140e0 55%, #12259a 80%, #0b1766 100%);
+      box-shadow: 0 0 120px rgba(80,110,255,.45); }
+    #root .glass { position:absolute; border-radius:34px;
+      background: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+      border: 2px solid rgba(255,255,255,.34);
+      box-shadow: 0 30px 80px rgba(3,8,50,.55), inset 0 1px 0 rgba(255,255,255,.45);
+      backdrop-filter: blur(22px); }
+    #root .frame { position:absolute; left:120px; width:768px; top:610px; height:432px; border-radius:34px; overflow:hidden;
+      border: 2px solid rgba(214,224,255,.75);
+      box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 40px 90px rgba(3,8,50,.65), 0 0 70px rgba(110,140,255,.55); background:#0b1250; }
+    #root .frame video, #root .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    #root .chip { position:absolute; display:flex; align-items:center; gap:16px; height:84px; padding:0 30px 0 18px;
+      border-radius:999px; font-size:34px; font-weight:700; letter-spacing:-.2px; white-space:nowrap;
+      background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+      border: 2px solid rgba(255,255,255,.38); box-shadow: 0 18px 40px rgba(3,8,50,.45), inset 0 1px 0 rgba(255,255,255,.5);
+      backdrop-filter: blur(18px); }
+    #root .chip .ic { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:#fff; flex:none; overflow:hidden; }
+    #root .chip .ic img { width:36px; height:36px; display:block; }
+    #root .ok { color:#7CF29A; } #root .no { color:#FF7A7A; }
+
+    #msee-lens { position:absolute; left:0; top:0; width:300px; height:300px; border-radius:50%; overflow:hidden;
+      border:4px solid rgba(255,255,255,.9); box-shadow:0 0 0 10px rgba(255,255,255,.12), 0 20px 60px rgba(0,0,40,.6), 0 0 50px rgba(140,165,255,.8); }
+    #msee-lensimg { position:absolute; left:0; top:0; width:1690px; height:950px; max-width:none; object-fit:cover; }
+  </style>
+  <div id="root" data-composition-id="msee" data-width="1080" data-height="1920">
+    <div id="msee-stage" class="stage"><div class="world"></div><div id="msee-streak" class="streak"></div>
+      <div id="msee-frame" class="frame"><img id="msee-img" src="assets/media/img-I1.jpg" alt="Dashboard"/></div>
+      <div id="msee-lens"><img id="msee-lensimg" src="assets/media/img-I1.jpg" alt=""/></div>
+      <div id="msee-c1" class="chip" style="left:210px;top:1150px">Même pour les <b>&nbsp;pros</b></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#msee-stage',{opacity:0,scale:1.07,filter:'blur(16px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.38,ease:'expo.out'},0);
+    tl.fromTo('#msee-streak',{x:-260},{x:260,duration:5.42,ease:'none'},0);
+    tl.fromTo('#msee-lens',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.45,ease:'back.out(1.4)'},2.22);
+    tl.set('#msee-lens',{x:65,y:540},0);
+    tl.set('#msee-lensimg',{x:-59,y:-26},0);
+    tl.to('#msee-lens',{x:530,y:580,duration:1.10,ease:'power2.inOut'},2.42);
+    tl.to('#msee-lensimg',{x:-1082,y:-114,duration:1.10,ease:'power2.inOut'},2.42);
+    tl.to('#msee-lens',{x:170,y:760,duration:1.00,ease:'power2.inOut'},3.72);
+    tl.to('#msee-lensimg',{x:-290,y:-510,duration:1.00,ease:'power2.inOut'},3.72);
+    tl.to('#msee-lens',{x:610,y:790,duration:0.90,ease:'power2.inOut'},4.92);
+    tl.to('#msee-lensimg',{x:-1258,y:-576,duration:0.90,ease:'power2.inOut'},4.92);
+    tl.fromTo('#msee-c1',{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'expo.out'},3.70);
+    tl.to('#msee-stage',{opacity:0,scale:.96,filter:'blur(10px)',duration:.22,ease:'power3.in'},5.18);
+
+    window.__timelines["msee"] = tl;
+  </script>
+</template>

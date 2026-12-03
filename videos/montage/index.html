@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#070c36; }
+      #bg { position:absolute; inset:0; background:#070c36; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="86.2" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="86.2" data-track-index="0"></div>
+      <div id="aroll" data-composition-id="aroll" data-composition-src="compositions/aroll.html" data-start="0" data-duration="82.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="mclaude" data-composition-id="mclaude" data-composition-src="compositions/mclaude.html" data-start="3.86" data-duration="2.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="mpc" data-composition-id="mpc" data-composition-src="compositions/mpc.html" data-start="9.95" data-duration="4.41" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="mapp" data-composition-id="mapp" data-composition-src="compositions/mapp.html" data-start="24.9" data-duration="5.26" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="msess" data-composition-id="msess" data-composition-src="compositions/msess.html" data-start="33.3" data-duration="2.46" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="mprompt" data-composition-id="mprompt" data-composition-src="compositions/mprompt.html" data-start="38.0" data-duration="7.62" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="mfb" data-composition-id="mfb" data-composition-src="compositions/mfb.html" data-start="48.3" data-duration="3.72" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="mproc" data-composition-id="mproc" data-composition-src="compositions/mproc.html" data-start="59.5" data-duration="3.42" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="mcamp" data-composition-id="mcamp" data-composition-src="compositions/mcamp.html" data-start="62.92" data-duration="3.68" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="msee" data-composition-id="msee" data-composition-src="compositions/msee.html" data-start="69.2" data-duration="5.42" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="mend" data-composition-id="mend" data-composition-src="compositions/mend.html" data-start="81.75" data-duration="4.45" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="ovapp" data-composition-id="ovapp" data-composition-src="compositions/ovapp.html" data-start="15.5" data-duration="1.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="ovtv1" data-composition-id="ovtv1" data-composition-src="compositions/ovtv1.html" data-start="18.1" data-duration="3.55" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="ovok" data-composition-id="ovok" data-composition-src="compositions/ovok.html" data-start="57.6" data-duration="1.85" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="ovtv2" data-composition-id="ovtv2" data-composition-src="compositions/ovtv2.html" data-start="75.9" data-duration="2.85" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="81.75" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <audio id="voice" src="assets/media/voix.m4a" data-start="0" data-duration="82.2" data-track-index="5" data-volume="1"></audio>
+      <audio id="music" src="assets/music/digital-clouds.mp3" data-start="0" data-duration="86.2" data-media-start="0" data-track-index="6" data-volume="0.13" data-fade-in="0.6" data-fade-out="2.2"></audio>
+      <audio id="s01" src="assets/sfx/whoosh-fast.mp3" data-start="4.1" data-duration="1.38" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="s02" src="assets/sfx/pop-long.mp3" data-start="4.4" data-duration="0.52" data-track-index="8" data-volume="0.5"></audio>
+      <audio id="s03" src="assets/sfx/air-woosh.mp3" data-start="5.7" data-duration="2.35" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="s04" src="assets/sfx/sweep-small.mp3" data-start="9.86" data-duration="0.81" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s05" src="assets/sfx/pop-click.mp3" data-start="10.1" data-duration="1.2" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="s06" src="assets/sfx/select-click.mp3" data-start="13.86" data-duration="1.15" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s07" src="assets/sfx/pop-whoosh-light.mp3" data-start="15.5" data-duration="0.21" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s08" src="assets/sfx/air-zoom.mp3" data-start="16.8" data-duration="1.31" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s09" src="assets/sfx/msg-pop.mp3" data-start="18.12" data-duration="1.1" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s10" src="assets/sfx/sweep-small.mp3" data-start="21.66" data-duration="0.81" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s11" src="assets/sfx/whoosh-fast.mp3" data-start="24.8" data-duration="1.38" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s12" src="assets/sfx/pop-long.mp3" data-start="25.7" data-duration="0.52" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="s13" src="assets/sfx/select-click.mp3" data-start="27.98" data-duration="1.15" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s14" src="assets/sfx/confirm.mp3" data-start="29.3" data-duration="1.33" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="s15" src="assets/sfx/air-woosh.mp3" data-start="33.15" data-duration="2.35" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s16" src="assets/sfx/ui-click.mp3" data-start="34.1" data-duration="0.24" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="s17" src="assets/sfx/pop-click.mp3" data-start="34.86" data-duration="1.2" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="s18" src="assets/sfx/sweep-small.mp3" data-start="37.92" data-duration="0.81" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="s19" src="assets/sfx/typing-laptop.mp3" data-start="38.3" data-duration="3.2" data-track-index="8" data-volume="0.22" data-fade-out="0.6"></audio>
+      <audio id="s20" src="assets/sfx/pop-whoosh-light.mp3" data-start="41.74" data-duration="0.21" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s21" src="assets/sfx/pop-whoosh-light.mp3" data-start="43.08" data-duration="0.21" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s22" src="assets/sfx/whoosh-fast.mp3" data-start="48.2" data-duration="1.38" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s23" src="assets/sfx/ui-start.mp3" data-start="49.1" data-duration="2.38" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="s24" src="assets/sfx/pop-click.mp3" data-start="51.1" data-duration="1.2" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s25" src="assets/sfx/confirm.mp3" data-start="57.62" data-duration="1.33" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="s26" src="assets/sfx/air-woosh.mp3" data-start="59.36" data-duration="2.35" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s27" src="assets/sfx/sweep-small.mp3" data-start="62.84" data-duration="0.81" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="s28" src="assets/sfx/notif-positive.mp3" data-start="64.06" data-duration="2.85" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="s29" src="assets/sfx/whoosh-fast.mp3" data-start="69.1" data-duration="1.38" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s30" src="assets/sfx/air-zoom.mp3" data-start="71.4" data-duration="1.31" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="s31" src="assets/sfx/pop-click.mp3" data-start="73.74" data-duration="1.2" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="s32" src="assets/sfx/air-zoom.mp3" data-start="75.2" data-duration="1.31" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="s33" src="assets/sfx/msg-pop.mp3" data-start="76.22" data-duration="1.1" data-track-index="8" data-volume="0.4"></audio>
+      <audio id="s34" src="assets/sfx/intro-transition.mp3" data-start="81.6" data-duration="3.0" data-track-index="7" data-volume="0.45" data-fade-out="0.6"></audio>
+      <audio id="s35" src="assets/sfx/select-click.mp3" data-start="83.78" data-duration="1.15" data-track-index="8" data-volume="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
