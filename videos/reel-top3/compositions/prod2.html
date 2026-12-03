@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;background:#f7f4ec;color:#0b0b0b;font-family:Inter,sans-serif;overflow:hidden}
+    #root .serif{font-family:'Playfair Display',serif}
+    #root .gold{color:#9a720c}
+    #root .abs{position:absolute}
+    
+    #prod2-num{top:345px;left:145px;z-index:3;font-size:44px;font-style:italic;line-height:1;background:#f7f4ec;padding:10px 20px;border-radius:999px}
+    #prod2-card{top:320px;left:120px;width:660px;height:660px;border-radius:48px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+    #prod2-img{width:100%;height:100%;object-fit:cover;display:block}
+    #prod2-badge{top:345px;left:610px;z-index:3;background:#0b0b0b;color:#fff;font-weight:900;font-size:36px;padding:14px 22px;border-radius:999px}
+    #prod2-tag{top:1010px;left:120px;width:660px;text-align:center;font-style:italic;font-size:46px;line-height:1.1}
+    #prod2-name{top:1080px;left:120px;width:660px;text-align:center;font-weight:700;font-size:34px;color:#3a372f}
+    #prod2-price{top:1135px;left:120px;width:660px;text-align:center;font-weight:900;font-size:56px;line-height:1}
+    #prod2-price s{font-size:34px;color:#6f6a5f;font-weight:700;margin-left:10px}
+
+  </style>
+  <div id="root" data-composition-id="prod2" data-width="1080" data-height="1920">
+
+    <div id="prod2-card" class="abs"><img id="prod2-img" src="assets/p6.jpg" alt="Photochromique Blue Effect B1" data-layout-allow-overflow/></div>
+    <div id="prod2-num" class="abs serif">N°02</div>
+    <div id="prod2-badge" class="abs">-21%</div>
+    <div id="prod2-tag" class="abs serif">Écrans le jour, soleil dehors</div>
+    <div id="prod2-name" class="abs">Photochromique Blue Effect B1</div>
+    <div id="prod2-price" class="abs"><span class="gold">15 000 FCFA</span> <s>19 000</s></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#prod2-card',{opacity:0,scale:.82,rotation:-4},{opacity:1,scale:1,rotation:0,duration:.5,ease:'power4.out'},0);
+    tl.fromTo('#prod2-img',{scale:1.18},{scale:1.02,duration:2.4,ease:'none'},0);
+    tl.fromTo('#prod2-num',{opacity:0,x:-30},{opacity:1,x:0,duration:.4,ease:'power3.out'},.15);
+    tl.fromTo('#prod2-badge',{opacity:0,scale:0},{opacity:1,scale:1,duration:.35,ease:'back.out(2.2)'},.55);
+    tl.fromTo('#prod2-tag',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},.3);
+    tl.fromTo('#prod2-name',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},.42);
+    tl.fromTo('#prod2-price',{opacity:0,y:30,scale:.9},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(1.8)'},.6);
+
+    window.__timelines["prod2"] = tl;
+  </script>
+</template>

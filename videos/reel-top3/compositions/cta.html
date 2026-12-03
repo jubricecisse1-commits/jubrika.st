@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;background:#f7f4ec;color:#0b0b0b;font-family:Inter,sans-serif;overflow:hidden}
+    #root .serif{font-family:'Playfair Display',serif}
+    #root .gold{color:#9a720c}
+    #root .abs{position:absolute}
+    
+    #cta-logo{top:380px;left:120px;width:660px}
+    #cta-btn{top:640px;left:120px;width:660px;text-align:center;background:#0f7a3e;color:#fff;font-weight:900;font-size:42px;padding:34px 0;border-radius:999px;box-shadow:0 20px 40px rgba(15,122,62,.3)}
+    #cta-l1{top:860px;left:120px;width:660px;text-align:center;font-size:56px;line-height:1.1}
+    #cta-l2{top:1040px;left:120px;width:660px;text-align:center;font-size:34px;font-weight:800;letter-spacing:6px;color:#9a720c}
+
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+
+    <img id="cta-logo" class="abs" src="assets/logo.png" alt="Jubrika"/>
+    <div id="cta-btn" class="abs">Commande sur WhatsApp</div>
+    <div id="cta-l1" class="abs serif"><em>Paiement à la livraison</em></div>
+    <div id="cta-l2" class="abs">DOUALA · YAOUNDÉ</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#cta-logo',{opacity:0,scale:.85},{opacity:1,scale:1,duration:.5,ease:'power4.out'},0);
+    tl.fromTo('#cta-btn',{opacity:0,y:50},{opacity:1,y:0,duration:.45,ease:'back.out(1.7)'},.3);
+    tl.to('#cta-btn',{scale:1.05,duration:.35,ease:'sine.inOut',yoyo:true,repeat:3},1.0);
+    tl.fromTo('#cta-l1',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},.55);
+    tl.fromTo('#cta-l2',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},.7);
+
+    window.__timelines["cta"] = tl;
+  </script>
+</template>
