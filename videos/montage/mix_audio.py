@@ -11,8 +11,8 @@ usage: python3 mix_audio.py <video_in.mp4> <video_out.mp4>
 import json, re, subprocess, sys, tempfile, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FX_PEAK_DB = -15.0      # every effect's peak before weighting (voice peaks around -3 dB)
-FX_BUS_GAIN_DB = -3.0   # extra trim of the whole effects bus
+FX_PEAK_DB = -7.0      # every effect's peak before weighting (voice peaks around -3 dB)
+FX_BUS_GAIN_DB = 0.0   # extra trim of the whole effects bus
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -70,9 +70,9 @@ def main(vin, vout):
     mix = f"{tmp}/mix.wav"
     run(["ffmpeg", "-loglevel", "error", "-y", "-i", fxbus, "-i", v, "-filter_complex",
          "[1:a]asplit=2[vk][vm];"
-         "[0:a][vk]sidechaincompress=threshold=0.02:ratio=8:attack=4:release=260:makeup=1[fxd];"
-         "[vm][fxd]amix=inputs=2:normalize=0:duration=first[m]",
-         "-map", "[m]", mix])
+         "[0:a][vk]sidechaincompress=threshold=0.08:ratio=2.2:attack=15:release=180:makeup=1[fxd];"
+         "[fxd]asplit=2[fxa][fxs];[vm][fxa]amix=inputs=2:normalize=0:duration=first[m]",
+         "-map", "[m]", mix, "-map", "[fxs]", f"{tmp}/fxd.wav"])
     master = f"{tmp}/master.wav"
     loudnorm(mix, f"{tmp}/mix_n.wav", -14)
     run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{tmp}/mix_n.wav", "-af",
@@ -80,7 +80,7 @@ def main(vin, vout):
     run(["ffmpeg", "-loglevel", "error", "-y", "-i", vin, "-i", master, "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total}", "-movflags", "+faststart", vout])
     # keep stems for checking
-    for n in ("voice", "fx", "mix"):
+    for n in ("voice", "fx", "fxd", "mix"):
         os.replace(f"{tmp}/{n}.wav", f"/tmp/th/stem_{n}.wav")
 
 if __name__ == "__main__":
