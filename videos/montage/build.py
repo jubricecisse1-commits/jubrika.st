@@ -510,8 +510,8 @@ def build():
         z = 2 if lane == 1 else 3
         hosts += f'      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{st}" data-duration="{du}" data-track-index="{lane}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:{z}"></div>\n'
     hosts += f'      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{END_START}" data-track-index="4" data-track-kind="captions" data-width="{W}" data-height="{H}" style="z-index:6"></div>\n'
-    audio = f'      <audio id="voice" src="assets/media/voix.m4a" data-start="0" data-duration="{AROLL_DUR}" data-track-index="5" data-volume="1"></audio>\n'
-    audio += f'      <audio id="music" src="assets/music/digital-clouds.mp3" data-start="0" data-duration="{DUR}" data-media-start="0" data-track-index="6" data-volume="0.13" data-fade-in="0.6" data-fade-out="2.2"></audio>\n'
+    audio = f'      <audio id="voice" src="assets/media/voix.m4a" data-start="0" data-duration="{AROLL_DUR}" data-track-index="5" data-volume="1.6"></audio>\n'
+    # no background music (removed at the person's request)
     lanes = []
     for sid, f, st, vol in SFX:
         dur = {"typing-laptop": 3.2, "intro-transition": 3.0, "impact": 3.0}.get(f, None)
@@ -524,7 +524,7 @@ def build():
         d = dur or round(fd, 2)
         lanes.append((lane, st + d))
         fade = ' data-fade-out="0.6"' if dur else ""
-        audio += f'      <audio id="{sid}" src="assets/sfx/{f}.mp3" data-start="{st}" data-duration="{d}" data-track-index="{lane}" data-volume="{vol}"{fade}></audio>\n'
+        audio += f'      <audio id="{sid}" src="assets/sfx/{f}.mp3" data-start="{st}" data-duration="{d}" data-track-index="{lane}" data-volume="{min(1.0, round(vol*1.7, 2))}"{fade}></audio>\n'
     index = f"""<!doctype html>
 <html lang="fr">
   <head>
